@@ -6,7 +6,9 @@
     <title>Чтение | Золотой венок</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <style>
+    </body>
+</html>
+<style>
         body { font-family: 'Inter', sans-serif; background-color: #fdfcfb; color: #1c1c1c; }
         .reading-content { 
             font-family: 'Lora', serif; 
@@ -20,6 +22,17 @@
             text-align: justify;
         }
         .glass { background: rgba(253, 252, 251, 0.95); backdrop-filter: blur(10px); }
+        /* Dark Mode Styles */
+.dark body { background-color: #121212; color: #e5e5e5; }
+.dark .glass { background: rgba(30, 30, 30, 0.95); border-bottom: 1px solid #333; }
+.dark .chapter-card { background-color: #1e1e1e; border-color: #333; }
+.dark .chapter-card:hover { border-color: #d4af37; }
+.dark .text-gray-900 { color: #ffffff; }
+.dark .text-gray-500 { color: #a3a3a3; }
+.dark .text-gray-400 { color: #737373; }
+.dark footer { border-top-color: #333; }
+/* Для reader.html */
+.dark .reading-content { color: #d4d4d4; }
     </style>
 </head>
 <body>
@@ -33,6 +46,10 @@
                 <button onclick="changeFontSize(1)" class="text-gray-400 hover:text-black">A+</button>
             </div>
         </div>
+       <div class="flex space-x-4 items-center">
+    <button id="theme-toggle" class="text-gray-400 hover:text-black dark:hover:text-white transition-all text-lg mr-2">
+        <span id="theme-toggle-icon">🌙</span>
+</div>
     </nav>
 
     <article class="pt-32 pb-24 px-6 max-w-2xl mx-auto">
@@ -1557,5 +1574,33 @@
 
         init();
     </script>
+    <script>// Логика темной темы
+const themeToggle = document.getElementById('theme-toggle');
+const themeIcon = document.getElementById('theme-toggle-icon');
+const htmlElement = document.documentElement;
+
+// 1. При загрузке проверяем память
+if (localStorage.getItem('theme') === 'dark') {
+    htmlElement.classList.add('dark');
+    if (themeIcon) themeIcon.innerText = '☀️';
+} else {
+    htmlElement.classList.remove('dark');
+    if (themeIcon) themeIcon.innerText = '🌙';
+}
+
+// 2. Обработчик клика (если кнопка есть на странице)
+if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+        htmlElement.classList.toggle('dark');
+        
+        if (htmlElement.classList.contains('dark')) {
+            localStorage.setItem('theme', 'dark');
+            if (themeIcon) themeIcon.innerText = '☀️';
+        } else {
+            localStorage.setItem('theme', 'light');
+            if (themeIcon) themeIcon.innerText = '🌙';
+        }
+    });
+}</script>
 </body>
 </html>

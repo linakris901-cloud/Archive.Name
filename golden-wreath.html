@@ -12,7 +12,16 @@
         .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
         .chapter-card:hover { border-color: #d4af37; transform: translateX(8px); }
         .badge-18 { background: #fee2e2; color: #ef4444; font-size: 10px; padding: 1px 6px; border-radius: 4px; font-weight: bold; margin-left: 8px; vertical-align: middle; }
-    </style>
+  /* Dark Mode Styles */
+.dark body { background-color: #121212; color: #e5e5e5; }
+.dark .glass { background: rgba(30, 30, 30, 0.95); border-bottom: 1px solid #333; }
+.dark .chapter-card { background-color: #1e1e1e; border-color: #333; }
+.dark .chapter-card:hover { border-color: #d4af37; }
+.dark .text-gray-900 { color: #ffffff; }
+.dark .text-gray-500 { color: #a3a3a3; }
+.dark .text-gray-400 { color: #737373; }
+.dark footer { border-top-color: #333; }
+   </style>
 </head>
 <body>
 
@@ -23,6 +32,9 @@
                 Назад в архив
             </a>
         </div>
+        <button id="theme-toggle" class="text-gray-400 hover:text-black dark:hover:text-white transition-all text-lg">
+            <span id="theme-toggle-icon">🌙</span>
+        </button>
     </nav>
 
     <main class="pt-32 pb-20 px-6 max-w-3xl mx-auto">
@@ -103,5 +115,33 @@
             listContainer.appendChild(chapter);
         });
     </script>
+     <script>// Логика темной темы
+const themeToggle = document.getElementById('theme-toggle');
+const themeIcon = document.getElementById('theme-toggle-icon');
+const htmlElement = document.documentElement;
+
+// 1. При загрузке проверяем память
+if (localStorage.getItem('theme') === 'dark') {
+    htmlElement.classList.add('dark');
+    if (themeIcon) themeIcon.innerText = '☀️';
+} else {
+    htmlElement.classList.remove('dark');
+    if (themeIcon) themeIcon.innerText = '🌙';
+}
+
+// 2. Обработчик клика (если кнопка есть на странице)
+if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+        htmlElement.classList.toggle('dark');
+        
+        if (htmlElement.classList.contains('dark')) {
+            localStorage.setItem('theme', 'dark');
+            if (themeIcon) themeIcon.innerText = '☀️';
+        } else {
+            localStorage.setItem('theme', 'light');
+            if (themeIcon) themeIcon.innerText = '🌙';
+        }
+    });
+}</script>
 </body>
 </html>

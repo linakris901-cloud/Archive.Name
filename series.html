@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Серии | Авторский Архив</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fdfcfb; }
+        .serif { font-family: 'Playfair Display', serif; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+        .badge-soon { background: #1a1a1a; color: white; padding: 2px 10px; border-radius: 99px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+        
+        /* Стили для темной темы загружаются из твоего style.css */
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen flex flex-col transition-colors duration-300">
+
+    <nav class="glass fixed w-full z-50 border-b border-gray-100 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-xl serif font-bold tracking-tight">Авторский Архив</a>
+            <div class="flex items-center space-x-6 text-sm font-semibold text-gray-500">
+                <a href="index.html" class="hover:text-black transition">Главная</a>
+                <a href="series.html" class="text-black dark:text-white transition border-b-2 border-yellow-600 pb-1">Серии</a>
+                <button id="theme-toggle" class="text-xl hover:scale-110 transition-transform">
+                    <span id="theme-toggle-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-32 pb-20 px-6 max-w-4xl mx-auto w-full">
+        <h1 class="text-4xl serif font-bold mb-12 text-center" id="main-title">Все серии и книги</h1>
+
+        <section class="mb-16">
+            <div class="border-b border-gray-200 dark:border-gray-700 pb-2 mb-6">
+                <h2 class="text-2xl serif font-bold">Цикл: «Не всё то золото, что блестит»</h2>
+                <p class="text-gray-500 text-sm mt-1">Роман • 3 книги</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <a href="golden-wreath.html" class="block group">
+                    <div class="aspect-[2/3] bg-gray-100 rounded-lg overflow-hidden mb-4 shadow-sm group-hover:shadow-xl transition duration-500 relative">
+                        <img src="imagesmy-cover.jpg" alt="Золотой венок" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <h3 class="font-semibold text-lg group-hover:text-yellow-700 transition">1. Золотой венок</h3>
+                    <p class="text-sm text-green-600 dark:text-green-400 font-medium">Доступно к чтению</p>
+                </a>
+
+                <div class="block opacity-60 cursor-not-allowed">
+                    <div class="aspect-[2/3] bg-gray-200 dark:bg-gray-800 rounded-lg overflow-hidden mb-4 relative grayscale">
+                        <div class="absolute top-3 right-3 z-10">
+                            <span class="badge-soon">В планах</span>
+                        </div>
+                        <div class="w-full h-full flex items-center justify-center text-gray-400 bg-gray-200 dark:bg-gray-800">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-lg text-gray-500 dark:text-gray-400">2. Сломанная тиара</h3>
+                    <p class="text-sm text-gray-400">В процессе написания</p>
+                </div>
+
+                <div class="block opacity-60 cursor-not-allowed">
+                    <div class="aspect-[2/3] bg-gray-200 dark:bg-gray-800 rounded-lg overflow-hidden mb-4 relative grayscale">
+                        <div class="absolute top-3 right-3 z-10">
+                            <span class="badge-soon">В планах</span>
+                        </div>
+                        <div class="w-full h-full flex items-center justify-center text-gray-400 bg-gray-200 dark:bg-gray-800">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-lg text-gray-500 dark:text-gray-400">3. Коронованная золотом</h3>
+                    <p class="text-sm text-gray-400">В процессе написания</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="border-b border-gray-200 dark:border-gray-700 pb-2 mb-6">
+                <h2 class="text-2xl serif font-bold">Одиночные книги</h2>
+                <p class="text-gray-500 text-sm mt-1">Самостоятельные истории</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <a href="sands-of-time.html" class="block group">
+                    <div class="aspect-[2/3] bg-gray-100 rounded-lg overflow-hidden mb-4 shadow-sm group-hover:shadow-xl transition duration-500 relative">
+                        <img src="https://i.pinimg.com/736x/38/09/13/3809137d421579a731f0ff981018d9c2.jpg" alt="Пески времени" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <h3 class="font-semibold text-lg group-hover:text-yellow-700 transition">Пески времени</h3>
+                    <p class="text-sm text-green-600 dark:text-green-400 font-medium">Доступно к чтению</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-gray-100 mt-auto">
+        <div class="max-w-4xl mx-auto px-6 py-8 text-center text-gray-400 text-sm">
+            <p>© 2024 Авторский Архив. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-toggle-icon');
+        const htmlElement = document.documentElement;
+
+        if (localStorage.getItem('theme') === 'dark') {
+            htmlElement.classList.add('dark');
+            if (themeIcon) themeIcon.innerText = '☀️';
+        } else {
+            htmlElement.classList.remove('dark');
+            if (themeIcon) themeIcon.innerText = '🌙';
+        }
+
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                htmlElement.classList.toggle('dark');
+                if (htmlElement.classList.contains('dark')) {
+                    localStorage.setItem('theme', 'dark');
+                    if (themeIcon) themeIcon.innerText = '☀️';
+                } else {
+                    localStorage.setItem('theme', 'light');
+                    if (themeIcon) themeIcon.innerText = '🌙';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

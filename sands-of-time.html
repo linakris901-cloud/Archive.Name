@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пески времени — Оглавление</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fdfcfb; }
+        .serif { font-family: 'Playfair Display', serif; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+        .chapter-card:hover { border-color: #d4af37; transform: translateX(8px); }
+        .badge-18 { background: #fee2e2; color: #ef4444; font-size: 10px; padding: 1px 6px; border-radius: 4px; font-weight: bold; margin-left: 8px; }
+        .badge-horror { background: #1a1a1a; color: #ffffff; font-size: 10px; padding: 1px 6px; border-radius: 4px; margin-left: 8px; }
+        .memory-card { border-left: 3px solid #d4af37; background: #fffcf5; }
+        
+        /* Темная тема */
+        .dark body { background-color: #121212 !important; color: #f3f4f6 !important; }
+        .dark .glass { background: rgba(24, 24, 27, 0.9) !important; border-bottom-color: #3f3f46 !important; }
+        .dark .bg-white { background-color: #18181b !important; border-color: #27272a !important; }
+        .dark .chapter-card.bg-white { background-color: #18181b !important; }
+        .dark .text-gray-900 { color: #ffffff !important; }
+        .dark .memory-card { background: #1c1917; border-left-color: #d4af37; }
+    /* Dark Mode Styles */
+.dark body { background-color: #121212; color: #e5e5e5; }
+.dark .glass { background: rgba(30, 30, 30, 0.95); border-bottom: 1px solid #333; }
+.dark .chapter-card { background-color: #1e1e1e; border-color: #333; }
+.dark .chapter-card:hover { border-color: #d4af37; }
+.dark .text-gray-900 { color: #ffffff; }
+.dark .text-gray-500 { color: #a3a3a3; }
+.dark .text-gray-400 { color: #737373; }
+.dark footer { border-top-color: #333; }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed w-full z-50 glass border-b border-gray-100">
+        <div class="max-w-4xl mx-auto px-6 py-4">
+            <a href="index.html" class="text-sm text-gray-500 hover:text-black transition flex items-center">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Назад в архив
+            </a>
+        </div>
+        <button id="theme-toggle" class="text-gray-400 hover:text-black dark:hover:text-white transition-all text-lg">
+            <span id="theme-toggle-icon">🌙</span>
+        </button>
+    </div>
+</nav>
+    </nav>
+
+    <main class="pt-32 pb-20 px-6 max-w-3xl mx-auto">
+        <header class="mb-16">
+            <h1 class="serif text-4xl md:text-6xl mb-4 italic">Пески времени</h1>
+            <div class="flex flex-wrap gap-4 text-sm text-gray-400">
+                <span id="available-info">4 / 25 глав доступно</span>
+                <span>•</span>
+                <span class="text-yellow-600 font-medium italic">В процессе</span>
+            </div>
+        </header>
+
+        <div class="space-y-3" id="chapters-list"></div>
+    </main>
+
+    <script>
+        const content = [
+            "Пролог. Если бы время было вечным", // Добавлен пролог
+            "Глава 1. Поезд между Луной",
+            "Глава 2. Цветы на крыльях ветра",
+            "Глава 3. Вечное обещание",
+            "Воспоминание первое. «Мы»",
+            "Глава 4. Вслед за тенью",
+            "Глава 5. Когда конец учебного года?",
+            "Глава 6. Она?",
+            "Глава 7. Кровавые слезы в свете Луны",
+            "Глава 8. Снова о ней?",
+            "Воспоминание второе. «Забудьте»",
+            "Глава 9. Белые волосы в лунном свете (18+)",
+            "Воспоминание третье. «Хватит»",
+            "Глава 10. Лучше спаси себя",
+            "Глава 11. Пропавшая память",
+            "Вос⬛️⬛️⬛️инан⬛️⬛️ ⬛️⬛️⬛️ве⬛️тое. «⬛️⬛️⬛️⬛️⬛️⬛️⬛️⬛️?» (хоррор)",
+            "Глава 12. Луна над Вавилоном",
+            "Глава 13. Твоя память — моя память",
+            "Глава 14. «Георгина»",
+            "Глава 15. Ложь Энигматы",
+            "Глава 16. Тюрьма, созданная «Георгиной» (18+)",
+            "Глава 17. Разрывая красные нити",
+            "Глава 18. Не твой разум",
+            "Глава 19. Ложь — лучше правды",
+            "Глава 20. Энигмата сохранит мир"
+        ];
+
+        const availableUntil = 4; // Открыты Пролог + 3 главы
+        const listContainer = document.getElementById('chapters-list');
+
+        content.forEach((item, index) => {
+            const isAvailable = index < availableUntil;
+            const isMemory = item.includes("Воспоминание") || item.includes("Вос⬛️");
+            const isAdult = item.includes("(18+)");
+            const isHorror = item.includes("(хоррор)");
+            
+            let displayTitle = item.replace("(18+)", "").replace("(хоррор)", "").trim();
+
+            const card = document.createElement('div');
+            card.className = `chapter-card p-5 border rounded-xl transition duration-300 flex justify-between items-center ${
+                isAvailable ? 'bg-white border-gray-100 cursor-pointer' : 'bg-gray-50 border-transparent opacity-50'
+            } ${isMemory ? 'memory-card' : ''}`;
+
+            card.innerHTML = `
+                <div class="flex-1">
+                    <span class="text-[10px] text-gray-400 uppercase tracking-widest block mb-1">
+                        ${isMemory ? 'Особый фрагмент' : (item === "Пролог" ? "Вступление" : "История")}
+                    </span>
+                    <h3 class="font-medium ${isAvailable ? 'text-gray-900' : 'text-gray-400'}">
+                        ${displayTitle}
+                        ${isAdult ? '<span class="badge-18">18+</span>' : ''}
+                        ${isHorror ? '<span class="badge-horror">HORROR</span>' : ''}
+                    </h3>
+                </div>
+                ${isAvailable ? `
+                    <svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                ` : `
+                    <svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                `}
+            `;
+
+         // Найдите этот кусок в скрипте sands-of-time.html и замените:
+if (isAvailable) {
+    // index 0 = Пролог, index 1 = Глава 1
+    card.onclick = () => window.location.href = `reader2.html?chapter=${index}`;
+}
+
+            listContainer.appendChild(card);
+        });
+    </script>
+    <script>// Логика темной темы
+const themeToggle = document.getElementById('theme-toggle');
+const themeIcon = document.getElementById('theme-toggle-icon');
+const htmlElement = document.documentElement;
+
+// 1. При загрузке проверяем память
+if (localStorage.getItem('theme') === 'dark') {
+    htmlElement.classList.add('dark');
+    if (themeIcon) themeIcon.innerText = '☀️';
+} else {
+    htmlElement.classList.remove('dark');
+    if (themeIcon) themeIcon.innerText = '🌙';
+}
+
+// 2. Обработчик клика (если кнопка есть на странице)
+if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+        htmlElement.classList.toggle('dark');
+        
+        if (htmlElement.classList.contains('dark')) {
+            localStorage.setItem('theme', 'dark');
+            if (themeIcon) themeIcon.innerText = '☀️';
+        } else {
+            localStorage.setItem('theme', 'light');
+            if (themeIcon) themeIcon.innerText = '🌙';
+        }
+    });
+}</script>
+</body>
+</html>
